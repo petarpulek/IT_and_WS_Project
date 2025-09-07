@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Car Catalog Admin</title>
+  <link rel="stylesheet" href="assets/styles.css"/>
+</head>
+<body>
+<header>
+  <h1>Admin · AutoDeals.RS</h1>
+  <nav><a href="/">Public catalog</a></nav>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Create / Edit Car</h2>
+    <form id="carForm">
+      <input type="hidden" id="carId" />
+      <div class="grid">
+        <label>Brand
+          <select id="brandSelect" required></select>
+        </label>
+        <label>Model
+          <input id="model" maxlength="120" required />
+        </label>
+        <label>Year
+          <input id="year" type="number" min="1900" max="2100" required />
+        </label>
+        <label>Mileage (km)
+          <input id="mileage" type="number" min="0" required />
+        </label>
+        <label>Asking Price (€)
+          <input id="price" type="number" min="1" step="0.01" required />
+        </label>
+        <label>Image
+          <select id="imageUrl">
+            <option value="/images/mazda.jpg">Mazda</option>
+            <option value="/images/bmw.jpg">BMW</option>
+            <option value="/images/audi.jpg">Audi</option>
+            <option value="/images/mercedes.jpg">Mercedes</option>
+          </select>
+        </label>
+      </div>
+      <label>Description
+        <textarea id="description" maxlength="500"></textarea>
+      </label>
+      <div class="row gap form-actions">
+        <button class="primary">
+        Save
+      </button>
+        <button type="button" id="resetBtn" class="secondary">Reset</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="card">
+    <div class="row space">
+      <h2>Cars</h2>
+      <button id="refreshCars" class="secondary" class="secondary">Refresh</button>
+    </div>
+    <table id="carsTable">
+      <thead>
+      <tr>
+        <th>ID</th><th>Brand</th><th>Model</th><th>Year</th><th>Mileage</th><th>Asking Price (€)</th><th>Actions</th>
+      </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <div class="row space">
+      <h2>Brands</h2>
+      <div class="row gap">
+        <input id="brandName" placeholder="Brand name"/>
+        <input id="brandCountry" placeholder="Country"/>
+        <button id="addBrand">Add brand</button>
+      </div>
+    </div>
+    <ul id="brandsList"></ul>
+  </section>
+</main>
+
+<script src="assets/admin.js"></script>
+</body>
+</html>

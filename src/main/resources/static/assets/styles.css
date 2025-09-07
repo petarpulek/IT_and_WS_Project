@@ -1,0 +1,150 @@
+/* iOS/macOS-inspired light UI, with centered buttons and clipped rounded cards */
+
+/* Base */
+* { box-sizing: border-box; }
+:root {
+  --bg: #f2f2f7;           /* macOS system background */
+  --card: #ffffff;
+  --border: #e5e5ea;
+  --text: #1c1c1e;
+  --text-subtle: #6c6c70;
+  --blue: #007aff;         /* Apple Blue */
+  --shadow: 0 1px 2px rgba(0,0,0,0.04);
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 10px;
+}
+
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+}
+
+/* Header */
+header {
+  background: var(--card);
+  color: var(--text);
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+header h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+header a {
+  color: var(--blue);
+  text-decoration: none;
+  font-weight: 500;
+}
+header a:hover { text-decoration: underline; }
+
+/* Layout */
+main { max-width: 1120px; margin: 20px auto; padding: 0 16px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 16px;
+  margin-bottom: 16px;
+  overflow: hidden; /* clip to rounded corners: prevents bleeding */
+}
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+
+/* Grid helpers */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.row { display: flex; align-items: center; }
+.space { justify-content: space-between; }
+.gap { gap: 10px; }
+
+/* Form controls - iOS-like chips/fields */
+label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--text-subtle); }
+input, select, textarea {
+  background: #f8f8fa;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  font-size: 14px;
+  color: var(--text);
+  outline: none;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: rgba(0,122,255,0.6);
+  box-shadow: 0 0 0 3px rgba(0,122,255,0.12);
+}
+textarea { min-height: 90px; }
+
+/* Buttons - perfectly centered text */
+button, .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 14px;
+  font-size: 14px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  user-select: none;
+}
+button.primary { background: var(--blue); color: white; }
+button.primary:hover { filter: brightness(0.98); }
+button.secondary {
+  background: var(--card);
+  border-color: var(--border);
+  color: var(--text);
+}
+button.secondary:hover { background: #fafafa; }
+
+/* Table */
+table { width: 100%; border-collapse: separate; border-spacing: 0; }
+th, td { padding: 10px 8px; text-align: left; }
+thead th {
+  font-size: 13px;
+  color: var(--text-subtle);
+  border-bottom: 1px solid var(--border);
+}
+tbody tr { border-bottom: 1px solid var(--border); }
+tbody tr:nth-child(odd) { background: #fbfbfd; }
+
+/* Catalog cards */
+.cardItem {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden; /* ensures inner content respects rounding */
+}
+.cardItem img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+}
+.cardItem .body { padding: 12px; }
+.price { font-weight: 700; }
+.badge {
+  background: #eef2ff;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: #2e2e72;
+  display: inline-block;
+  margin-right: 6px;
+}
+
+/* Admin tweaks */
+#carsTable thead th:last-child, #carsTable tbody td:last-child { text-align: right; }
+#carsTable button { height: 32px; padding: 0 10px; border-radius: 10px; }
+
+/* Space between description and action buttons */
+.form-actions{margin-top:16px}
